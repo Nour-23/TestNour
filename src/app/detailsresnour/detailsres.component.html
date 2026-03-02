@@ -1,0 +1,11 @@
+<div *ngIf="res" class="card p-3" style="max-width:600px">
+  <h3>{{ res.name }}</h3>
+  <p><strong>Adresse:</strong> {{ res.address }}</p>
+  <p *ngIf="res.image"><img [src]="res.image" class="img-fluid" alt="image"></p>
+  <p><strong>Status:</strong> {{ res.status }}</p>
+  <p><strong>Créé le:</strong> {{ res.created_at | date }}</p>
+  <p><strong>Mis à jour:</strong> {{ res.updated_at | date }}</p>
+  <button class="btn btn-secondary" (click)="back()">Retour</button>
+</div>
+
+<div *ngIf="!res">Chargement</div>

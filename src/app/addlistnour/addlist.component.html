@@ -1,0 +1,36 @@
+<div class="card p-3" style="max-width:600px">
+	<h4>Ajouter une residence</h4>
+	<form [formGroup]="addForm" (ngSubmit)="submit()">
+		<div class="mb-3">
+			<label class="form-label">Nom</label>
+			<input class="form-control" formControlName="name">
+			<div *ngIf="name?.invalid && (name?.dirty || name?.touched)" class="text-danger small">
+				<div *ngIf="name?.errors?.['required']">Le nom est requis.</div>
+				<div *ngIf="name?.errors?.['maxLength']">Nom trop long.</div>
+			</div>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label">Adresse</label>
+			<textarea class="form-control" formControlName="address"></textarea>
+			<div *ngIf="address?.invalid && (address?.dirty || address?.touched)" class="text-danger small">
+				<div *ngIf="address?.errors?.['required']">L'adresse est requise.</div>
+			</div>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label">Image URL</label>
+			<input class="form-control" formControlName="image">
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label">Status</label>
+			<select class="form-select" formControlName="status">
+				<option value="en_attente">en_attente</option>
+				<option value="acceptee">acceptee</option>
+			</select>
+		</div>
+
+		<button class="btn btn-primary" type="submit" [disabled]="addForm.invalid">Ajouter</button>
+	</form>
+</div>
